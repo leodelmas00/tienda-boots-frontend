@@ -1,0 +1,96 @@
+export const PRODUCTS = [
+  {
+    id: 1,
+    nombre: "Botas Timberland Earthkeepers para hombre",
+    precio: "$389.999",
+    precioNum: 389999,
+    descripcion:
+      "Un mix entre la durabilidad de Timberland y la conciencia sustentable.",
+    imagen:
+      "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?q=80&w=687&auto=format&fit=crop",
+    stock: "En stock",
+    stockClass: "success",
+    stars: 4.5,
+    envio: "Envíos sin cargo a todo el país",
+    color: "Marrón",
+    talla: "42",
+  },
+  {
+    id: 2,
+    nombre: "Botín de cuero para mujer",
+    precio: "$289.999",
+    precioNum: 289999,
+    descripcion:
+      "Botín al tobillo confeccionado en cuero negro con acabado satinado y dos cremalleras metálicas laterales.",
+    imagen:
+      "https://images.unsplash.com/photo-1605732440685-d0654d81aa30?q=80&w=1470&auto=format&fit=crop",
+    stock: "En stock",
+    stockClass: "success",
+    stars: 4,
+    envio: "Envíos sin cargo a todo el país",
+    color: "Negro",
+    talla: "38",
+  },
+  {
+    id: 3,
+    nombre: "Botas impermeables Timberland Premium",
+    precio: "$320.999",
+    precioNum: 320999,
+    descripcion:
+      "Diseñadas hace 40 años se mantienen como un ícono global hoy en día.",
+    imagen:
+      "https://images.unsplash.com/photo-1542838776-096d877b5aa2?w=600&auto=format&fit=crop&q=60",
+    stock: "En stock",
+    stockClass: "success",
+    stars: 4.5,
+    envio: "Envíos sin cargo a todo el país",
+    color: "Marrón",
+    talla: "41",
+  },
+  {
+    id: 4,
+    nombre: "Botas brogue con puntera de Barker Calder",
+    precio: "$159.999",
+    precioNum: 159999,
+    descripcion: "Botas elegantes con un extra.",
+    imagen:
+      "https://images.unsplash.com/photo-1638609348722-aa2a3a67db26?q=80&w=1345&auto=format&fit=crop",
+    stock: "Sin stock",
+    stockClass: "danger",
+    stars: 4,
+    envio: "Envíos sin cargo a todo el país",
+    color: "Marrón",
+    talla: "43",
+  },
+  {
+    id: 5,
+    nombre: "Botas Martens Rojo Cereza Liso",
+    precio: "$220.999",
+    precioNum: 220999,
+    descripcion: "Entrá en el modo rebelde y expresivo.",
+    imagen:
+      "https://plus.unsplash.com/premium_photo-1728158949987-efc83ed54df4?q=80&w=687&auto=format&fit=crop",
+    stock: "En stock",
+    stockClass: "success",
+    stars: 4,
+    envio: "Envíos sin cargo a todo el país",
+    color: "Bordo",
+    talla: "39",
+  },
+  {
+    id: 6,
+    nombre: "Cuero negro al tobillo",
+    precio: "$159.999",
+    precioNum: 159999,
+    descripcion:
+      "Silueta clásica de inspiración militar con funcionalidad moderna.",
+    imagen:
+      "https://images.unsplash.com/photo-1613673720017-56e42d90fee4?w=600&auto=format&fit=crop&q=60",
+    stock: "En stock",
+    stockClass: "success",
+    stars: 3.5,
+    envio: "Envíos sin cargo a todo el país",
+    color: "Negro",
+    talla: "40",
+  },
+];
