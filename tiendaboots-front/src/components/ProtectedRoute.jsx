@@ -10,7 +10,7 @@ function ProtectedRoute({ children, adminOnly = false }) {
     }
 
     if (!user) {
-        return <Navigate to="/Login" replace />;
+        return <Navigate to="/" replace />;
     }
 
     if (adminOnly && user.rol !== 'admin') {

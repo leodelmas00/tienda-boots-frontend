@@ -1,0 +1,17 @@
+.welcome-cta {
+  background-color: #f8f9fa;
+  padding: 3rem 1rem;
+}
+
+.welcome-product-card {
+  transition: transform 0.2s ease;
+}
+
+.welcome-product-card:hover {
+  transform: translateY(-4px);
+}
+
+.welcome-product-card .card-img-top {
+  height: 220px;
+  object-fit: cover;
+}

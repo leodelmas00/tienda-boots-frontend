@@ -4,6 +4,7 @@ import './styles/reset.css';
 import './styles/global.css';
 import './styles/variables.css';
 
+import Welcome from './pages/Welcome/Welcome';
 import Login from './pages/Login/Login';
 import Signin from './pages/Signin/Signin';
 import Home from './pages/Home/Home';
@@ -26,7 +27,7 @@ function App() {
 
                 {/* Rutas públicas */}
 
-                <Route path="/" element={<Login />} />
+                <Route path="/" element={<Welcome />} />
                 <Route path="/Login" element={<Login />} />
                 <Route path="/Signin" element={<Signin />} />
 
