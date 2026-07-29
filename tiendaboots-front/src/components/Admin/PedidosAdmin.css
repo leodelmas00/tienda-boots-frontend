@@ -1,0 +1,143 @@
+.pedidos-admin .section-title {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pedidos-admin .table {
+  background-color: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.pedidos-admin thead {
+  background-color: var(--primary);
+  color: #fff;
+}
+
+.pedidos-admin thead th {
+  border: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.85rem 1rem;
+  white-space: nowrap;
+}
+
+.pedidos-admin tbody tr {
+  transition: background-color 0.2s;
+}
+
+.pedidos-admin tbody tr:hover {
+  background-color: rgba(200, 162, 122, 0.1);
+}
+
+.pedidos-admin tbody td {
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  color: var(--text);
+  vertical-align: middle;
+}
+
+.pedido-card {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+}
+
+.pedido-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background-color: var(--primary);
+  color: #fff;
+}
+
+.pedido-card-id {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.pedido-card-body {
+  padding: 0.75rem 1rem;
+}
+
+.pedido-card-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.4rem 0;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.pedido-card-row + .pedido-card-row {
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.pedido-card-label {
+  font-weight: 600;
+  color: var(--text);
+  opacity: 0.7;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* =========================
+   ACCIONES PEDIDOS
+========================= */
+
+.pedido-card-actions {
+  display: flex;
+  gap: 0.5rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  margin-top: 0.4rem;
+}
+
+.btn-enviar {
+  background-color: #2d7a4f;
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  font-family: "Quicksand", sans-serif;
+  border-radius: 8px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  transition: background 0.2s;
+}
+
+.btn-enviar:hover:not(:disabled) {
+  background-color: #246340;
+  color: #fff;
+}
+
+.btn-enviar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-cancelar {
+  background-color: transparent;
+  color: #b33a3a;
+  border: 1.5px solid #b33a3a;
+  font-weight: 600;
+  font-family: "Quicksand", sans-serif;
+  border-radius: 8px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  transition: all 0.2s;
+}
+
+.btn-cancelar:hover:not(:disabled) {
+  background-color: #b33a3a;
+  color: #fff;
+}
+
+.btn-cancelar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

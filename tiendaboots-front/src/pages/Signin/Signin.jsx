@@ -2,6 +2,9 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Signin.css";
 
+const BASE = import.meta.env.VITE_API_URL || "http://localhost:3001/api";
+
+
 function Signin() {
     const navigate = useNavigate();
 
@@ -33,7 +36,7 @@ function Signin() {
         setError("");
 
         try {
-            const response = await fetch("http://localhost:3000/register", {
+            const response = await fetch(`${BASE}/register`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

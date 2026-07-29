@@ -16,7 +16,7 @@ function StarRating({ stars }) {
   );
 }
 
-export default function ProductModal({ producto, onClose }) {
+export default function ProductModal({ producto, onClose, onAgregar, enCarrito, stockClass }) {
   const modalRef = useRef(null);
   const bsModalRef = useRef(null);
   const [alertaVisible, setAlertaVisible] = useState(false);
@@ -35,11 +35,11 @@ export default function ProductModal({ producto, onClose }) {
     return () => el.removeEventListener("hidden.bs.modal", handleHidden);
   }, []);
 
+  
   // Abrir/cerrar según si hay producto seleccionado
   useEffect(() => {
     if (!bsModalRef.current) return;
     if (producto) {
-      setAlertaVisible(false);
       bsModalRef.current.show();
     } else {
       bsModalRef.current.hide();
@@ -84,7 +84,23 @@ export default function ProductModal({ producto, onClose }) {
                   {producto.envio}
                 </p>
 
-                {alertaVisible && (
+                <div className="d-flex gap-2 mt-4">
+                  <button
+                    className={`btn ${enCarrito ? "btn-success" : "btn-primary"}`}
+                    onClick={onAgregar}
+                    disabled={producto.stockClass === "danger"}
+                    type="button"
+                  >
+                    <i className={`bi ${enCarrito ? "bi-check2" : "bi-cart-plus"} me-1`} />
+                    {producto.stockClass === "danger"
+                      ? "Sin stock"
+                      : enCarrito
+                      ? "Agregado al carrito"
+                      : "Agregar al carrito"}
+                  </button>
+                </div>
+
+                {/* {alertaVisible && (
                   <div className="alert alert-success alert-dismissible fade show mt-3">
                     <strong>¡Agregaste el producto al carrito!</strong>
                     <button
@@ -103,7 +119,7 @@ export default function ProductModal({ producto, onClose }) {
                     <i className="bi bi-cart-plus me-1" />
                     Agregar al carrito
                   </button>
-                </div>
+                </div> */}
               </>
             )}
           </div>

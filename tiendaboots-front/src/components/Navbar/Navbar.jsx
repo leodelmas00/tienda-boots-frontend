@@ -4,6 +4,8 @@ import genericPP from "../../assets/genericPP.webp";
 import { useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 
+const BASE = import.meta.env.VITE_API_URL || "http://localhost:3001/api";
+
 export default function Navbar() {
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -54,11 +56,19 @@ export default function Navbar() {
               </Link>
             </li>
 
+            {user?.rol === 'admin' && (
+              <li className="nav-item">
+                <Link to="/Admin" className="nav-link">
+                  Dashboard
+                </Link>
+              </li>
+            )}
+
             <li className="nav-item ms-3 profile-menu">
               <img
                   src={
                       user?.foto_perfil
-                          ? `http://localhost:3000/${user.foto_perfil}`
+                          ? `${BASE.replace('/api', '')}/${user.foto_perfil}`
                           : genericPP
                   }
                   alt="Perfil"

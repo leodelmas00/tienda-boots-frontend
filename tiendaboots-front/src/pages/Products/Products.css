@@ -1,3 +1,172 @@
+.card {
+  background-color: var(--secondary);
+  border: none;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Imagen con badge de stock encima */
+.card-img-wrapper {
+  position: relative;
+}
+
+.card-img {
+  width: 100%;
+  height: 22vh;
+  min-height: 180px;
+  object-fit: cover;
+}
+
+.card-stock-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Cuerpo */
+.card-body {
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+}
+
+.card-marca {
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.card-dot {
+  color: var(--text);
+  opacity: 0.35;
+}
+
+.card-genero {
+  color: var(--text);
+  opacity: 0.5;
+}
+
+.card-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.35rem;
+  line-height: 1.3;
+}
+
+.card-text {
+  font-size: 0.8rem;
+  color: var(--text);
+  opacity: 0.65;
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+
+.card-material {
+  font-size: 0.75rem;
+  color: var(--text);
+  opacity: 0.5;
+  margin-bottom: 0.4rem;
+}
+
+/* Estrellas */
+.card-stars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.75rem;
+  color: #e6a817;
+}
+
+.card-stars-num {
+  font-size: 0.75rem;
+  color: var(--text);
+  opacity: 0.5;
+  margin-left: 4px;
+}
+
+/* Precio */
+.card-precio {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0.4rem 0 0.75rem;
+}
+
+/* Botones */
+.card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-ampliar,
+.btn-agregar {
+  flex: 1;
+  padding: 0.45rem 0.5rem;
+  font-size: 0.8rem;
+  font-family: "Quicksand", sans-serif;
+  font-weight: 600;
+  border-radius: 9px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-ampliar {
+  background-color: transparent;
+  border: 1.5px solid rgba(139, 94, 60, 0.35);
+  color: var(--primary);
+}
+
+.btn-ampliar:hover {
+  background-color: rgba(139, 94, 60, 0.08);
+  border-color: var(--primary);
+}
+
+.btn-agregar {
+  background-color: var(--primary);
+  color: #fff;
+}
+
+.btn-agregar:hover:not(:disabled) {
+  background-color: var(--accent);
+}
+
+.btn-agregar:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-agregar.en-carrito {
+  background-color: #2d7a4f;
+}
+
+@media (max-width: 767.98px) {
+  .card-img {
+    height: 18vh;
+    min-height: 160px;
+  }
+}
+
 /* =========================
    DROPDOWN BUTTON
 ========================= */
@@ -65,4 +234,411 @@
 .nav-pills .show > .nav-link {
   background-color: var(--primary);
   color: #fff;
+}
+/* =========================
+   PÁGINA
+========================= */
+
+.products-page {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.products-header {
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 0.75rem;
+}
+
+.products-heading {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.15rem;
+}
+
+.products-subheading {
+  font-size: 0.9rem;
+  color: var(--text);
+  opacity: 0.6;
+  margin: 0;
+}
+
+/* =========================
+   BUSCADOR
+========================= */
+
+.search-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--secondary);
+  border: 1.5px solid rgba(139, 94, 60, 0.25);
+  border-radius: 10px;
+  padding: 0.45rem 0.85rem;
+  width: 100%;
+  max-width: 380px;
+  transition: border-color 0.2s;
+}
+
+.search-box:focus-within {
+  border-color: var(--primary);
+}
+
+.search-icon {
+  color: var(--primary);
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 0.9rem;
+  color: var(--text);
+  font-family: "Quicksand", sans-serif;
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: var(--text);
+  opacity: 0.45;
+}
+
+.search-clear {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text);
+  opacity: 0.5;
+  font-size: 0.8rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  transition: opacity 0.2s;
+}
+
+.search-clear:hover {
+  opacity: 1;
+}
+
+.result-count {
+  font-size: 0.82rem;
+  color: var(--text);
+  opacity: 0.55;
+  white-space: nowrap;
+}
+
+/* =========================
+   CHIPS FILTROS ACTIVOS
+========================= */
+
+.chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: var(--secondary);
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 10px 3px 12px;
+  border-radius: 999px;
+}
+
+.chip-remove {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--primary);
+  font-size: 0.85rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.clear-all-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.78rem;
+  color: var(--primary);
+  font-family: "Quicksand", sans-serif;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  padding: 0;
+}
+
+/* =========================
+   LAYOUT PRINCIPAL
+========================= */
+
+.products-layout {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+/* =========================
+   SIDEBAR FILTROS (DESKTOP)
+========================= */
+
+.filter-sidebar {
+  flex-direction: column;
+  min-width: 175px;
+  max-width: 190px;
+  background-color: var(--secondary);
+  border-radius: 14px;
+  padding: 1.25rem 1rem;
+  gap: 0;
+  position: sticky;
+  top: 1rem;
+}
+
+.filter-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1.5px solid rgba(139, 94, 60, 0.2);
+}
+
+.filter-section {
+  margin-bottom: 1.25rem;
+}
+
+.filter-section-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  opacity: 0.5;
+  margin-bottom: 0.5rem;
+}
+
+/* Pills de color */
+.nav-pills .nav-link {
+  color: var(--text);
+  background-color: transparent;
+  font-size: 0.875rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+}
+
+.nav-pills .nav-link:hover {
+  color: var(--primary);
+  background-color: rgba(139, 94, 60, 0.08);
+}
+
+.nav-pills .nav-link.active {
+  background-color: var(--primary);
+  color: #fff;
+}
+
+/* Pills de talla */
+.talla-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.talla-btn {
+  background: transparent;
+  border: 1.5px solid rgba(139, 94, 60, 0.3);
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-family: "Quicksand", sans-serif;
+  font-weight: 600;
+  color: var(--text);
+  width: 38px;
+  height: 34px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.talla-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.talla-btn.active {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* Inputs de precio */
+.price-inputs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.price-input {
+  width: 72px;
+  border: 1.5px solid rgba(139, 94, 60, 0.25);
+  border-radius: 8px;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.82rem;
+  font-family: "Quicksand", sans-serif;
+  color: var(--text);
+  background: transparent;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.price-input:focus {
+  border-color: var(--primary);
+}
+
+.price-sep {
+  font-size: 0.8rem;
+  color: var(--text);
+  opacity: 0.4;
+}
+
+/* =========================
+   DROPDOWN BUTTON (mobile)
+========================= */
+
+.btn.dropdown-toggle {
+  background-color: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: "Quicksand", sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  box-shadow: none;
+}
+
+.btn.dropdown-toggle:hover,
+.btn.dropdown-toggle:focus,
+.btn.dropdown-toggle:active {
+  background-color: var(--accent);
+  color: #fff;
+  box-shadow: none;
+  outline: none;
+}
+
+.dropdown-toggle::after {
+  color: #fff;
+}
+
+.dropdown-menu {
+  border: 1px solid rgba(139, 94, 60, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.dropdown-item {
+  color: var(--text);
+  background-color: transparent;
+}
+
+.dropdown-item:hover {
+  background-color: var(--secondary);
+  color: var(--text);
+}
+
+.dropdown-item.active,
+.dropdown-item:active {
+  background-color: var(--primary);
+  color: #fff;
+}
+
+/* =========================
+   ESTADO VACÍO
+========================= */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1rem;
+  text-align: center;
+  opacity: 0.7;
+}
+
+.empty-icon {
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin-bottom: 0.75rem;
+}
+
+.empty-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+
+.empty-sub {
+  font-size: 0.875rem;
+  color: var(--text);
+  opacity: 0.6;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 767.98px) {
+  .products-layout {
+    flex-direction: column;
+  }
+
+  .search-box {
+    max-width: 100%;
+  }
+}
+
+/* =========================
+   TOAST COMPRA
+========================= */
+
+.checkout-toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: "Quicksand", sans-serif;
+  color: #fff;
+  z-index: 9999;
+  animation: toastIn 0.3s ease;
+}
+
+.checkout-toast-success {
+  background-color: #2d7a4f;
+}
+
+.checkout-toast-danger {
+  background-color: #b33a3a;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
 }

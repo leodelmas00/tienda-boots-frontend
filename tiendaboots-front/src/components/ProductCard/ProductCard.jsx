@@ -1,6 +1,6 @@
 import "./ProductCard.css";
 
-export default function ProductCard({ producto, onAmpliar }) {
+export default function ProductCard({ producto, onAmpliar, onAgregar, enCarrito, stockClass }) {
   const { nombre, descripcion, imagen } = producto;
 
   return (
@@ -21,6 +21,18 @@ export default function ProductCard({ producto, onAmpliar }) {
         >
           Ampliar
         </button>
+        <button
+            className={`btn btn-agregar${enCarrito ? " en-carrito" : ""}`}
+            onClick={onAgregar}
+            disabled={stockClass === "danger"}
+            type="button"
+          >
+            {stockClass === "danger"
+              ? "Sin stock"
+              : enCarrito
+              ? "✓ Agregado"
+              : "Agregar"}
+          </button>
         <p className="card-text mt-2">
           <small className="text-body-secondary">Editado hace 3 minutos</small>
         </p>

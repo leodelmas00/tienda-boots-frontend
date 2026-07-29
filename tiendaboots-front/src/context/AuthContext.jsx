@@ -2,12 +2,15 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 const AuthContext = createContext();
 
+const BASE = import.meta.env.VITE_API_URL || "http://localhost:3001/api";
+
+
 export function AuthProvider({ children }) {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
 
     async function refreshUser() {
-        const response = await fetch("http://localhost:3000/me", {
+        const response = await fetch(`${BASE}/me`, {
             credentials: "include",
         });
 
@@ -36,7 +39,7 @@ export function AuthProvider({ children }) {
     }
 
     async function logout() {
-        await fetch("http://localhost:3000/logout", {
+        await fetch(`${BASE}/logout`, {
             method: "POST",
             credentials: "include",
         });

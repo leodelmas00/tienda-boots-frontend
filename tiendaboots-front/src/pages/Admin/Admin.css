@@ -1,0 +1,77 @@
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-content {
+  flex: 1;
+  margin-left: 250px;
+  background-color: var(--bg);
+  min-height: 100vh;
+}
+
+.admin-main {
+  padding: 2rem;
+}
+
+@media (max-width: 1199.98px) {
+  .admin-main {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .admin-content {
+    margin-left: 0;
+  }
+
+  .admin-main {
+    padding: 1rem;
+  }
+}
+
+.offcanvas .admin-sidebar {
+  display: flex !important;
+  position: static;
+  min-height: auto;
+}
+
+@media (max-width: 767.98px) {
+  .offcanvas {
+    width: 100% !important;
+  }
+
+.admin-tabs {
+  display: flex;
+  background-color: var(--primary);
+  padding: 0;
+}
+
+.admin-tab {
+  flex: 1;
+  padding: 0.75rem;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-tab.active {
+  color: #fff;
+  background-color: var(--accent);
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .admin-tabs {
+    display: none;
+  }
+}
+
+.offcanvas .admin-sidebar {
+    width: 100% !important;
+  }
+}

@@ -5,6 +5,8 @@ import logo from "../../assets/logo.svg";
 import loginImage from "../../assets/login_image.webp";
 import { useAuth } from "../../context/AuthContext";
 
+const BASE = import.meta.env.VITE_API_URL || "http://localhost:3001/api";
+
 function Login() {
     const navigate = useNavigate();
 
@@ -32,7 +34,7 @@ function Login() {
         setError("");
 
         try {
-            const response = await fetch("http://localhost:3000/login", {
+            const response = await fetch(`${BASE}/login`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

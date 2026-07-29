@@ -1,171 +1,391 @@
+// src/pages/Products/Products.jsx
 import { useState } from "react";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import ProductModal from "../../components/ProductModal/ProductModal";
+import Cart from "../Cart/Cart";
+import { useProductos } from "../../hooks/useProductos";
+import { crearPedido } from "../../services/pedidosService";
 
 import "./Products.css";
 
-const PRODUCTS = [
-  {
-    id: 1,
-    nombre: "Botas Timberland Earthkeepers para hombre",
-    precio: "$389.999",
-    descripcion: "Un mix entre la durabilidad de Timberland y la conciencia sustentable.",
-    imagen: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?q=80&w=687&auto=format&fit=crop",
-    stock: "En stock",
-    stockClass: "success",
-    stars: 4.5,
-    envio: "Envíos sin cargo a todo el país",
-    color: "Marrón",
-  },
-  {
-    id: 2,
-    nombre: "Botín de cuero para mujer",
-    precio: "$289.999",
-    descripcion: "Botín al tobillo confeccionado en cuero negro con acabado satinado y dos cremalleras metálicas laterales.",
-    imagen: "https://images.unsplash.com/photo-1605732440685-d0654d81aa30?q=80&w=1470&auto=format&fit=crop",
-    stock: "En stock",
-    stockClass: "success",
-    stars: 4,
-    envio: "Envíos sin cargo a todo el país",
-    color: "Negro",
-  },
-  {
-    id: 3,
-    nombre: "Botas impermeables Timberland Premium",
-    precio: "$320.999",
-    descripcion: "Diseñadas hace 40 años se mantienen como un ícono global hoy en día.",
-    imagen: "https://images.unsplash.com/photo-1542838776-096d877b5aa2?w=600&auto=format&fit=crop&q=60",
-    stock: "En stock",
-    stockClass: "success",
-    stars: 4.5,
-    envio: "Envíos sin cargo a todo el país",
-    color: "Marrón",
-  },
-  {
-    id: 4,
-    nombre: "Botas brogue con puntera de Barker Calder",
-    precio: "$159.999",
-    descripcion: "Botas elegantes con un extra.",
-    imagen: "https://images.unsplash.com/photo-1638609348722-aa2a3a67db26?q=80&w=1345&auto=format&fit=crop",
-    stock: "Sin stock",
-    stockClass: "danger",
-    stars: 4,
-    envio: "Envíos sin cargo a todo el país",
-    color: "Marrón",
-  },
-  {
-    id: 5,
-    nombre: "Botas Martens Rojo Cereza Liso",
-    precio: "$220.999",
-    descripcion: "Entrá en el modo rebelde y expresivo.",
-    imagen: "https://plus.unsplash.com/premium_photo-1728158949987-efc83ed54df4?q=80&w=687&auto=format&fit=crop",
-    stock: "En stock",
-    stockClass: "success",
-    stars: 4,
-    envio: "Envíos sin cargo a todo el país",
-    color: "Bordo",
-  },
-  {
-    id: 6,
-    nombre: "Cuero negro al tobillo",
-    precio: "$159.999",
-    descripcion: "Silueta clásica de inspiración militar con funcionalidad moderna.",
-    imagen: "https://images.unsplash.com/photo-1613673720017-56e42d90fee4?w=600&auto=format&fit=crop&q=60",
-    stock: "En stock",
-    stockClass: "success",
-    stars: 3.5,
-    envio: "Envíos sin cargo a todo el país",
-    color: "Negro",
-  },
-];
+const COLORES = ["Marrón", "Negro", "Bordo", "Gris"];
+const TALLAS = ["37", "38", "39", "40", "41", "42", "43"];
 
-const FILTROS = ["Todas las botas", "Marrón", "Negro", "Bordo"];
+const FILTROS_INICIALES = {
+  busqueda: "",
+  color: "",
+  talla: "",
+  precioMin: "",
+  precioMax: "",
+};
 
 export default function Products() {
-  const [filtroActivo, setFiltroActivo] = useState("Todas las botas");
+  const [filtros, setFiltros] = useState(FILTROS_INICIALES);
   const [productoSeleccionado, setProductoSeleccionado] = useState(null);
   const [openDropdown, setOpenDropdown] = useState(false);
+  const [carrito, setCarrito] = useState([]);
+  const [carritoAbierto, setCarritoAbierto] = useState(false);
+  const [toast, setToast] = useState(null);
 
-  const productosFiltrados =
-    filtroActivo === "Todas las botas"
-      ? PRODUCTS
-      : PRODUCTS.filter((p) => p.color === filtroActivo);
+  // ── Datos desde la API ──
+  const { productos, loading, error, refetch } = useProductos(filtros);
+
+  // ── Helpers filtros ──
+  const setFiltro = (key, val) => setFiltros((p) => ({ ...p, [key]: val }));
+  const resetFiltros = () => setFiltros(FILTROS_INICIALES);
+
+  // ── Carrito ──
+  const agregarAlCarrito = (producto) =>
+    setCarrito((prev) => {
+      const existe = prev.find((p) => p.id === producto.id);
+      return existe
+        ? prev.map((p) =>
+            p.id === producto.id ? { ...p, cantidad: p.cantidad + 1 } : p,
+          )
+        : [...prev, { ...producto, cantidad: 1 }];
+    });
+
+  const quitarDelCarrito = (id) =>
+    setCarrito((p) => p.filter((x) => x.id !== id));
+  const cambiarCantidad = (id, delta) =>
+    setCarrito((p) =>
+      p
+        .map((x) => (x.id === id ? { ...x, cantidad: x.cantidad + delta } : x))
+        .filter((x) => x.cantidad > 0),
+    );
+  const limpiarCarrito = () => setCarrito([]);
+  const totalCarrito = carrito.reduce((acc, p) => acc + p.cantidad, 0);
+
+  // ── Finalizar compra ──
+  const showToast = (mensaje, tipo = "success") => {
+    setToast({ mensaje, tipo });
+    setTimeout(() => setToast(null), 3500);
+  };
+
+  const finalizarCompra = async () => {
+    try {
+      await crearPedido(carrito);
+      setCarrito([]);
+      setCarritoAbierto(false);
+      showToast("Pedido realizado con éxito");
+    } catch (err) {
+      showToast(err.message || "Error al crear el pedido", "danger");
+    }
+  };
+
+  // ── Chips ──
+  const chips = [];
+  if (filtros.busqueda)
+    chips.push({ label: `"${filtros.busqueda}"`, key: "busqueda" });
+  if (filtros.color)
+    chips.push({ label: `Color: ${filtros.color}`, key: "color" });
+  if (filtros.talla)
+    chips.push({ label: `Talla: ${filtros.talla}`, key: "talla" });
+  if (filtros.precioMin || filtros.precioMax)
+    chips.push({
+      label: `Precio: $${filtros.precioMin || "0"} – $${filtros.precioMax || "∞"}`,
+      key: "precio",
+    });
+
+  const removeChip = (key) => {
+    if (key === "precio")
+      setFiltros((p) => ({ ...p, precioMin: "", precioMax: "" }));
+    else setFiltro(key, "");
+  };
 
   return (
-    <div className="container-fluid my-2">
-      <div className="d-flex flex-column flex-md-row gy-4 align-items-center align-items-md-start">
-
-        {/* Filtro Desktop */}
-        <div className="filter-tab d-none d-md-block">
-          <div className="nav flex-column nav-pills" role="tablist" aria-orientation="vertical">
-            <p className="filter-title">Filtrar por:</p>
-            {FILTROS.map((filtro) => (
-              <button
-                key={filtro}
-                className={`nav-link text-start${filtroActivo === filtro ? " active" : ""}`}
-                onClick={() => setFiltroActivo(filtro)}
-                type="button"
-              >
-                {filtro}
-              </button>
-            ))}
-          </div>
+    <div className="products-page container-fluid my-4 px-3 px-md-4">
+      {/* ── Encabezado ── */}
+      <div className="products-header mb-4">
+        <div>
+          <h2 className="products-heading">Nuestras Botas</h2>
+          <p className="products-subheading">Encontrá tu par ideal</p>
         </div>
+        <button className="cart-fab" onClick={() => setCarritoAbierto(true)}>
+          <i className="bi bi-bag" />
+          {totalCarrito > 0 && (
+            <span className="cart-badge">{totalCarrito}</span>
+          )}
+        </button>
+      </div>
 
-        {/* Filtro Mobile */}
-        <div className="d-flex d-md-none flex-row gap-4 align-items-center">
-          <div className="filter-tab">
-            <div className="dropdown">
+      {/* ── Buscador ── */}
+      <div className="search-wrapper mb-3">
+        <div className="search-box">
+          <i className="bi bi-search search-icon" />
+          <input
+            type="text"
+            className="search-input"
+            placeholder="Buscar producto..."
+            value={filtros.busqueda}
+            onChange={(e) => setFiltro("busqueda", e.target.value)}
+          />
+          {filtros.busqueda && (
+            <button
+              className="search-clear"
+              onClick={() => setFiltro("busqueda", "")}
+              type="button"
+            >
+              <i className="bi bi-x-lg" />
+            </button>
+          )}
+        </div>
+        {!loading && (
+          <span className="result-count">
+            {productos.length} resultado{productos.length !== 1 ? "s" : ""}
+          </span>
+        )}
+      </div>
+
+      {/* ── Chips activos ── */}
+      {chips.length > 0 && (
+        <div className="chips-row mb-3">
+          {chips.map((chip) => (
+            <span key={chip.key} className="filter-chip">
+              {chip.label}
               <button
-                className="btn dropdown-toggle"
-                type="button"
-                onClick={() => setOpenDropdown((prev) => !prev)}
-                aria-expanded={openDropdown}
+                className="chip-remove"
+                onClick={() => removeChip(chip.key)}
               >
-                Filtrar
+                <i className="bi bi-x" />
               </button>
+            </span>
+          ))}
+          <button className="clear-all-btn" onClick={resetFiltros}>
+            Limpiar todo
+          </button>
+        </div>
+      )}
 
-              <ul className={`dropdown-menu ${openDropdown ? "show" : ""}`}>
-                {FILTROS.map((filtro) => (
-                  <li key={filtro}>
-                    <button
-                      className={`dropdown-item nav-link text-start${
-                        filtroActivo === filtro ? " active" : ""
-                      }`}
-                      onClick={() => {
-                        setFiltroActivo(filtro);
-                        setOpenDropdown(false);
-                      }}
-                      type="button"
-                    >
-                      {filtro}
-                    </button>
-                  </li>
-                ))}
-              </ul>
+      <div className="products-layout">
+        {/* ── Sidebar desktop ── */}
+        <aside className="filter-sidebar d-none d-md-flex">
+          <p className="filter-title">Filtrar por</p>
+
+          <div className="filter-section">
+            <p className="filter-section-label">Color</p>
+            <div className="nav flex-column nav-pills">
+              <button
+                className={`nav-link text-start${!filtros.color ? " active" : ""}`}
+                onClick={() => setFiltro("color", "")}
+                type="button"
+              >
+                Todos
+              </button>
+              {COLORES.map((c) => (
+                <button
+                  key={c}
+                  className={`nav-link text-start${filtros.color === c ? " active" : ""}`}
+                  onClick={() =>
+                    setFiltro("color", filtros.color === c ? "" : c)
+                  }
+                  type="button"
+                >
+                  {c}
+                </button>
+              ))}
             </div>
           </div>
+
+          <div className="filter-section">
+            <p className="filter-section-label">Talla</p>
+            <div className="talla-grid">
+              {TALLAS.map((t) => (
+                <button
+                  key={t}
+                  className={`talla-btn${filtros.talla === t ? " active" : ""}`}
+                  onClick={() =>
+                    setFiltro("talla", filtros.talla === t ? "" : t)
+                  }
+                  type="button"
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="filter-section">
+            <p className="filter-section-label">Precio</p>
+            <div className="price-inputs">
+              <input
+                type="number"
+                className="price-input"
+                placeholder="Mín"
+                value={filtros.precioMin}
+                onChange={(e) => setFiltro("precioMin", e.target.value)}
+              />
+              <span className="price-sep">—</span>
+              <input
+                type="number"
+                className="price-input"
+                placeholder="Máx"
+                value={filtros.precioMax}
+                onChange={(e) => setFiltro("precioMax", e.target.value)}
+              />
+            </div>
+          </div>
+        </aside>
+
+        {/* ── Filtro mobile ── */}
+        <div className="d-flex d-md-none mb-3">
+          <div className="dropdown">
+            <button
+              className="btn dropdown-toggle"
+              type="button"
+              onClick={() => setOpenDropdown((p) => !p)}
+              aria-expanded={openDropdown}
+            >
+              <i className="bi bi-funnel me-1" />
+              Filtrar
+            </button>
+            <ul
+              className={`dropdown-menu p-3${openDropdown ? " show" : ""}`}
+              style={{ minWidth: 220 }}
+            >
+              <li>
+                <p className="filter-section-label">Color</p>
+                <select
+                  className="form-select form-select-sm mb-3"
+                  value={filtros.color}
+                  onChange={(e) => setFiltro("color", e.target.value)}
+                >
+                  <option value="">Todos</option>
+                  {COLORES.map((c) => (
+                    <option key={c}>{c}</option>
+                  ))}
+                </select>
+              </li>
+              <li>
+                <p className="filter-section-label">Talla</p>
+                <select
+                  className="form-select form-select-sm mb-3"
+                  value={filtros.talla}
+                  onChange={(e) => setFiltro("talla", e.target.value)}
+                >
+                  <option value="">Todas</option>
+                  {TALLAS.map((t) => (
+                    <option key={t}>{t}</option>
+                  ))}
+                </select>
+              </li>
+              <li>
+                <p className="filter-section-label">Precio</p>
+                <div className="d-flex gap-2 mb-2">
+                  <input
+                    type="number"
+                    className="form-control form-control-sm"
+                    placeholder="Mín"
+                    value={filtros.precioMin}
+                    onChange={(e) => setFiltro("precioMin", e.target.value)}
+                  />
+                  <input
+                    type="number"
+                    className="form-control form-control-sm"
+                    placeholder="Máx"
+                    value={filtros.precioMax}
+                    onChange={(e) => setFiltro("precioMax", e.target.value)}
+                  />
+                </div>
+              </li>
+              <li>
+                <button
+                  className="clear-all-btn mt-1"
+                  onClick={() => {
+                    resetFiltros();
+                    setOpenDropdown(false);
+                  }}
+                >
+                  Limpiar filtros
+                </button>
+              </li>
+            </ul>
+          </div>
         </div>
 
-        {/* Grid de productos */}
-        <div style={{ flex: 2, maxWidth: "90%" }}>
-          <div className="row">
-            {productosFiltrados.map((producto) => (
-              <div className="col mb-4" key={producto.id}>
-                <ProductCard
-                  producto={producto}
-                  onAmpliar={() => setProductoSeleccionado(producto)}
-                />
-              </div>
-            ))}
-          </div>
+        {/* ── Grid ── */}
+        <div className="flex-grow-1">
+          {/* Estado de carga */}
+          {loading && (
+            <div className="loading-grid">
+              {[...Array(6)].map((_, i) => (
+                <div key={i} className="skeleton-card" />
+              ))}
+            </div>
+          )}
+
+          {/* Error */}
+          {error && !loading && (
+            <div className="empty-state">
+              <i className="bi bi-wifi-off empty-icon" />
+              <p className="empty-title">Error al cargar productos</p>
+              <p className="empty-sub">{error}</p>
+              <button className="btn dropdown-toggle mt-2" onClick={refetch}>
+                Reintentar
+              </button>
+            </div>
+          )}
+
+          {/* Sin resultados */}
+          {!loading && !error && productos.length === 0 && (
+            <div className="empty-state">
+              <i className="bi bi-search empty-icon" />
+              <p className="empty-title">Sin resultados</p>
+              <p className="empty-sub">
+                Ningún producto coincide con tu búsqueda.
+              </p>
+              <button
+                className="btn dropdown-toggle mt-2"
+                onClick={resetFiltros}
+              >
+                Limpiar filtros
+              </button>
+            </div>
+          )}
+
+          {/* Productos */}
+          {!loading && !error && productos.length > 0 && (
+            <div className="row g-4">
+              {productos.map((producto) => (
+                <div className="col-12 col-sm-6 col-xl-4" key={producto.id}>
+                  <ProductCard
+                    producto={producto}
+                    onAmpliar={() => setProductoSeleccionado(producto)}
+                    onAgregar={() => agregarAlCarrito(producto)}
+                    enCarrito={carrito.some((p) => p.id === producto.id)}
+                  />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
+      {/* ── Modal ── */}
       <ProductModal
         producto={productoSeleccionado}
         onClose={() => setProductoSeleccionado(null)}
+        onAgregar={() => agregarAlCarrito(productoSeleccionado)}
+        enCarrito={carrito.some((p) => p.id === productoSeleccionado?.id)}
       />
+
+      {/* ── Carrito ── */}
+      <Cart
+        abierto={carritoAbierto}
+        onCerrar={() => setCarritoAbierto(false)}
+        items={carrito}
+        onQuitar={quitarDelCarrito}
+        onCambiarCantidad={cambiarCantidad}
+        onPedidoExitoso={finalizarCompra}
+      />
+
+      {/* ── Toast ── */}
+      {toast && (
+        <div className={`checkout-toast checkout-toast-${toast.tipo}`}>
+          <i className={`bi ${toast.tipo === "success" ? "bi-check-circle-fill" : "bi-exclamation-circle-fill"} me-2`} />
+          {toast.mensaje}
+        </div>
+      )}
     </div>
   );
 }

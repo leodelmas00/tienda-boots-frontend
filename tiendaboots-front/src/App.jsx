@@ -10,6 +10,7 @@ import Home from './pages/Home/Home';
 import Contact from './pages/Contact/Contact';
 import Products from './pages/Products/Products';
 import UpdateProfile from './pages/UpdateProfile/UpdateProfile';
+import Admin from './pages/Admin/Admin';
 
 import ProtectedRoute from './components/ProtectedRoute';
 import NavbarWrapper from './components/NavbarWrapper';
@@ -34,6 +35,7 @@ function App() {
                 <Route path="/Contact" element={ <ProtectedRoute> <Contact /> </ProtectedRoute> }/>
                 <Route path="/Products" element={ <ProtectedRoute> <Products /> </ProtectedRoute> } />
                 <Route path="/UpdateProfile" element={ <ProtectedRoute> <UpdateProfile /> </ProtectedRoute> } />
+                <Route path="/Admin" element={ <ProtectedRoute adminOnly> <Admin /> </ProtectedRoute> } />
 
             </Routes>
 

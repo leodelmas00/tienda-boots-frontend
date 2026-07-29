@@ -6,6 +6,8 @@ import "./UpdateProfile.css";
 
 import genericPP from "../../assets/genericPP.webp";
 
+const BASE = import.meta.env.VITE_API_URL || "http://localhost:3001/api";
+
 function UpdateProfile() {
 
     const { user, refreshUser } = useAuth();
@@ -36,7 +38,7 @@ function UpdateProfile() {
         });
 
         if (user.foto_perfil) {
-            setPreview(`http://localhost:3000/${user.foto_perfil}`);
+            setPreview(`http://localhost:3001/${user.foto_perfil}`);
         } else {
             setPreview(genericPP);
         }
@@ -74,7 +76,7 @@ function UpdateProfile() {
                 formData.append("foto_perfil", image);
             }
 
-            const response = await fetch("http://localhost:3000/profile", {
+            const response = await fetch(`${BASE}/profile`, {
                 method: "PUT",
                 credentials: "include",
                 body: formData,
